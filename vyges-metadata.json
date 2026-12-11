@@ -147,11 +147,6 @@
       "fileset": "lowrisc:ip:otp_ctrl_pkg"
     },
     {
-      "name": "opentitan-otp-macro",
-      "type": "ip",
-      "fileset": "lowrisc:ip:otp_macro_pkg"
-    },
-    {
       "name": "opentitan-prim",
       "type": "ip",
       "fileset": "lowrisc:prim:assert"
@@ -281,7 +276,6 @@
         "lowrisc:ip:lc_ctrl_pkg",
         "opentitan-tlul",
         "lowrisc:ip:otp_ctrl_pkg",
-        "lowrisc:ip:otp_macro_pkg",
         "lowrisc:ip:kmac_pkg",
         "opentitan-rv-dm",
         "lowrisc:virtual_constants:lc_ctrl_token_pkg"
