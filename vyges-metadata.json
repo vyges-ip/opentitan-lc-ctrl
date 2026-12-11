@@ -34,22 +34,6 @@
   ],
   "interfaces": [
     {
-      "type": "bus",
-      "direction": "slave",
-      "protocol": "TL-UL",
-      "port": "tl_i",
-      "width": 32,
-      "description": "TileLink Uncached Lightweight (TL-UL) input interface for communication."
-    },
-    {
-      "type": "bus",
-      "direction": "master",
-      "protocol": "TL-UL",
-      "port": "tl_o",
-      "width": 32,
-      "description": "TileLink Uncached Lightweight (TL-UL) output interface for communication."
-    },
-    {
       "type": "clock",
       "direction": "input",
       "protocol": "none",
@@ -66,28 +50,605 @@
       "description": "Active-low reset signal."
     },
     {
-      "type": "signal",
-      "direction": "output",
-      "protocol": "none",
-      "port": "intg_err_o",
-      "width": 1,
-      "description": "Integrity error output signal."
+      "name": "clk_kmac_i",
+      "type": "clock",
+      "direction": "input",
+      "description": "Clock",
+      "signals": [
+        {
+          "name": "clk_kmac_i",
+          "direction": "input",
+          "width": 1
+        }
+      ]
     },
     {
-      "type": "signal",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "reg2hw",
-      "width": 32,
-      "description": "Register-to-hardware output signal for write operations."
+      "name": "rst_kmac_ni",
+      "type": "reset",
+      "direction": "input",
+      "description": "Active-low reset",
+      "signals": [
+        {
+          "name": "rst_kmac_ni",
+          "direction": "input",
+          "width": 1
+        }
+      ]
     },
     {
+      "name": "scanmode_i",
       "type": "signal",
       "direction": "input",
-      "protocol": "custom",
-      "port": "hw2reg",
-      "width": 32,
-      "description": "Hardware-to-register input signal for read operations."
+      "description": "Scan mode (test)",
+      "signals": [
+        {
+          "name": "scanmode_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "scan_rst_ni",
+      "type": "reset",
+      "direction": "input",
+      "description": "Scan reset (test)",
+      "signals": [
+        {
+          "name": "scan_rst_ni",
+          "direction": "input",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_prog_error, fatal_state_error, fatal_bus_integ_error",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 12
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 6
+        }
+      ]
+    },
+    {
+      "name": "jtag",
+      "type": "signal",
+      "protocol": "jtag_pkg::jtag",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "jtag_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "jtag_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "esc_scrap_state0_tx",
+      "type": "signal",
+      "protocol": "prim_esc_pkg::esc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "esc_scrap_state0_tx_i",
+          "direction": "input",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "esc_scrap_state0_rx",
+      "type": "signal",
+      "protocol": "prim_esc_pkg::esc_rx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "esc_scrap_state0_rx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "esc_scrap_state1_tx",
+      "type": "signal",
+      "protocol": "prim_esc_pkg::esc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "esc_scrap_state1_tx_i",
+          "direction": "input",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "esc_scrap_state1_rx",
+      "type": "signal",
+      "protocol": "prim_esc_pkg::esc_rx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "esc_scrap_state1_rx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "pwr_lc",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::pwr_lc",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "pwr_lc_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "pwr_lc_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "lc_otp_vendor_test",
+      "type": "signal",
+      "protocol": "otp_macro_pkg::otp_test",
+      "description": "req_rsp req",
+      "signals": [
+        {
+          "name": "lc_otp_vendor_test_i",
+          "direction": "input",
+          "width": 32
+        },
+        {
+          "name": "lc_otp_vendor_test_o",
+          "direction": "output",
+          "width": 32
+        }
+      ]
+    },
+    {
+      "name": "otp_lc_data",
+      "type": "signal",
+      "protocol": "otp_ctrl_pkg::otp_lc_data",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "otp_lc_data_i",
+          "direction": "input",
+          "width": 1102
+        }
+      ]
+    },
+    {
+      "name": "lc_otp_program",
+      "type": "signal",
+      "protocol": "otp_ctrl_pkg::lc_otp_program",
+      "description": "req_rsp req",
+      "signals": [
+        {
+          "name": "lc_otp_program_i",
+          "direction": "input",
+          "width": 2
+        },
+        {
+          "name": "lc_otp_program_o",
+          "direction": "output",
+          "width": 705
+        }
+      ]
+    },
+    {
+      "name": "kmac_data",
+      "type": "signal",
+      "protocol": "kmac_pkg::app",
+      "description": "req_rsp req",
+      "signals": [
+        {
+          "name": "kmac_data_i",
+          "direction": "input",
+          "width": 1028
+        },
+        {
+          "name": "kmac_data_o",
+          "direction": "output",
+          "width": 139
+        }
+      ]
+    },
+    {
+      "name": "lc_init_done",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "Indicates that life cycle initialization is complete and the broadcast signals are valid; see `INIT_DONE` in the Theory of Operation doc for details. This signal is Off while lc_ctrl is in reset. Once On, it stays On until lc_ctrl is reset.",
+      "signals": [
+        {
+          "name": "lc_init_done_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_raw_test_rma",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_raw_test_rma_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_dft_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_dft_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_nvm_debug_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_nvm_debug_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_hw_debug_clr",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "Clear HW debug functionality; see `HW_DEBUG_CLR` in the Theory of Operation doc for details.",
+      "signals": [
+        {
+          "name": "lc_hw_debug_clr_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_hw_debug_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "Enable HW debug functionality; see `HW_DEBUG_EN` in the Theory of Operation doc for details.",
+      "signals": [
+        {
+          "name": "lc_hw_debug_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_cpu_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_cpu_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_keymgr_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_keymgr_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_escalate_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_escalate_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_clk_byp_req",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_clk_byp_req_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_clk_byp_ack",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "lc_clk_byp_ack_i",
+          "direction": "input",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_nvm_rma_req",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_nvm_rma_req_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_nvm_rma_ack",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "lc_nvm_rma_ack_i",
+          "direction": "input",
+          "width": 8
+        }
+      ]
+    },
+    {
+      "name": "lc_nvm_rma_seed",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_nvm_rma_seed",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_nvm_rma_seed_o",
+          "direction": "output",
+          "width": 64
+        }
+      ]
+    },
+    {
+      "name": "lc_check_byp_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_check_byp_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_creator_seed_sw_rw_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_creator_seed_sw_rw_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_owner_seed_sw_rw_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_owner_seed_sw_rw_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_iso_part_sw_rd_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_iso_part_sw_rd_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_iso_part_sw_wr_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_iso_part_sw_wr_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_seed_hw_rd_en",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_seed_hw_rd_en_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_rma_state",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_tx",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_rma_state_o",
+          "direction": "output",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "name": "lc_keymgr_div",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_keymgr_div",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "lc_keymgr_div_o",
+          "direction": "output",
+          "width": 128
+        }
+      ]
+    },
+    {
+      "name": "otp_device_id",
+      "type": "signal",
+      "protocol": "otp_ctrl_pkg::otp_device_id",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "otp_device_id_i",
+          "direction": "input",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "name": "otp_manuf_state",
+      "type": "signal",
+      "protocol": "otp_ctrl_pkg::otp_manuf_state",
+      "description": "uni rcv",
+      "signals": [
+        {
+          "name": "otp_manuf_state_i",
+          "direction": "input",
+          "width": 256
+        }
+      ]
+    },
+    {
+      "name": "hw_rev",
+      "type": "signal",
+      "protocol": "lc_ctrl_pkg::lc_hw_rev",
+      "description": "uni req",
+      "signals": [
+        {
+          "name": "hw_rev_o",
+          "direction": "output",
+          "width": 64
+        }
+      ]
+    },
+    {
+      "name": "strap_en_override",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "This signal transitions from 0 -> 1 by the lc_ctrl manager after volatile RAW_UNLOCK in order to re-sample the HW straps. The signal stays at 1 until reset. Note that this is only used in test chips when SecVolatileRawUnlockEn = 1. Otherwise this signal is tied off to 0.",
+      "signals": [
+        {
+          "name": "strap_en_override_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "regs_tl",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "regs_tl_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "regs_tl_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
+    },
+    {
+      "name": "dmi_tl",
+      "type": "bus",
+      "protocol": "TL-UL",
+      "direction": "slave",
+      "description": "TL-UL device port",
+      "signals": [
+        {
+          "name": "dmi_tl_i",
+          "direction": "input",
+          "width": 109
+        },
+        {
+          "name": "dmi_tl_o",
+          "direction": "output",
+          "width": 66
+        }
+      ]
     }
   ],
   "parameters": [
@@ -1317,5 +1878,22 @@
       ]
     }
   ],
-  "top_module": "lc_ctrl"
+  "top_module": "lc_ctrl",
+  "clock_domains": [
+    {
+      "name": "clk_i",
+      "clock": "clk_i",
+      "reset": "rst_ni",
+      "reset_polarity": "active_low",
+      "reset_style": "asynchronous",
+      "primary": true
+    },
+    {
+      "name": "clk_kmac_i",
+      "clock": "clk_kmac_i",
+      "reset": "rst_kmac_ni",
+      "reset_polarity": "active_low",
+      "reset_style": "asynchronous"
+    }
+  ]
 }
